@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e7efe9; /* soft sage background */
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 520px;
+
+    background: #f6f8f7;
+    border: 1px solid #cfd8d3;
+    border-radius: 16px;
+
+    padding: 30px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #3f5f4f; /* deep sage */
+    font-size: 26px;
+}
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    color: #4f6b5a;
+    font-weight: 500;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px;
+    border-radius: 10px;
+    border: 1px solid #c9d6cf;
+    background: #ffffff;
+    font-size: 14px;
+    transition: 0.25s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #7aa58a;
+    box-shadow: 0 0 0 3px rgba(122,165,138,0.2);
+}
+
+.radio-group {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    color: #4f6b5a;
+}
+
+.radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+input[type="range"] {
+    accent-color: #7aa58a;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #6f947f; /* sage green button */
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+button:hover {
+    background: #5f8370;
+    transform: translateY(-1px);
+}
+
+.error {
+    margin-top: 10px;
+    text-align: center;
+    color: #b04a4a;
+    font-weight: 500;
+}
+
+.success {
+    margin-top: 10px;
+    text-align: center;
+    color: #4f7f63;
+    font-weight: 600;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Registration Form</h2>
+
+    <form id="registrationForm">
+
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" required minlength="3">
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" required>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="password" required minlength="8">
+        </div>
+
+        <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" pattern="[0-9]{10}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Date of Birth</label>
+            <input type="date" required>
+        </div>
+
+        <div class="form-group">
+            <label>Age</label>
+            <input type="number" min="18" max="100" required>
+        </div>
+
+        <div class="form-group">
+            <label>Gender</label>
+            <div class="radio-group">
+                <label><input type="radio" name="gender" required> Male</label>
+                <label><input type="radio" name="gender"> Female</label>
+                <label><input type="radio" name="gender"> Other</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Country</label>
+            <select required>
+                <option value="">Select</option>
+                <option>India</option>
+                <option>USA</option>
+                <option>UK</option>
+            </select>
+        </div>
+
+        
+
+        <div class="form-group">
+            <label>Comments</label>
+            <textarea rows="3"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>
+                <input type="checkbox" required>
+                I agree to terms
+            </label>
+        </div>
+
+        <button type="submit">Submit</button>
+
+        <div id="message"></div>
+    </form>
+</div>
+
+<script>
+document.getElementById("registrationForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("message");
+
+    message.innerHTML = "";
+
+    const strongPassword = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{8,}$/;
+
+    if (!strongPassword.test(password)) {
+        message.innerHTML = "<div class='error'>Password must contain uppercase, lowercase, and a number.</div>";
+        return;
+    }
+
+    message.innerHTML = "<div class='success'>Form submitted successfully!</div>";
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>
